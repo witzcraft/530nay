@@ -1,0 +1,290 @@
+:root {
+  --navy: #1b2a4a;
+  --navy-soft: #2c3e60;
+  --red: #c0392b;
+  --red-dark: #a5311f;
+  --bg: #f1f6f1;
+  --card: #ffffff;
+  --border: #e3e8e3;
+  --muted: #6b7280;
+  --chip-bg: #eef2ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+}
+
+.popup {
+  width: 360px;
+  padding: 16px;
+  background: var(--bg);
+  /* Rounds only where the browser clips to content (e.g. native Chrome popups);
+     the outer window frame itself is browser-drawn and can't be rounded via CSS. */
+  border-radius: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 14px;
+}
+
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--navy);
+}
+
+.wordmark {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.wordmark-accent {
+  color: var(--red);
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(27, 42, 74, 0.04);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--navy-soft);
+  line-height: 1.45;
+}
+
+.subtitle strong {
+  font-weight: 700;
+}
+
+#active-card.inactive {
+  opacity: 0.55;
+}
+
+/* Toggle switch */
+.toggle {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border: none;
+  border-radius: 999px;
+  background: #cbd2cb;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+.toggle.on {
+  background: var(--red);
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.toggle.on .toggle-knob {
+  transform: translateX(20px);
+}
+
+/* Before → after chip */
+.swap-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--chip-bg);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.swap-chip .from {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.swap-chip .arrow {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.swap-chip .to {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+/* Advanced */
+.advanced {
+  padding: 0;
+  overflow: hidden;
+}
+
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+}
+
+.advanced-toggle .chevron {
+  transition: transform 0.15s ease;
+}
+
+.advanced-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.advanced-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.advanced-body label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d4dad4;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.primary,
+.secondary {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+}
+
+.primary:hover {
+  background: var(--navy-soft);
+}
+
+.secondary {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid #d4dad4;
+}
+
+.secondary:hover {
+  background: #f4f6f4;
+}
+
+.status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #2a7d2a;
+  text-align: center;
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.version {
+  margin-left: auto;
+}
+
+.hidden {
+  display: none;
+}

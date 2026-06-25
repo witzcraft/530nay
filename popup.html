@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup">
+  <header class="app-header">
+    <span class="logo-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg>
+    </span>
+    <span class="wordmark">530<span class="wordmark-accent">Nay</span></span>
+  </header>
+
+  <section class="card" id="active-card">
+    <div class="card-top">
+      <h2>Active</h2>
+      <button id="toggle" class="toggle" role="switch" aria-checked="true" aria-label="Toggle replacement">
+        <span class="toggle-knob"></span>
+      </button>
+    </div>
+    <p class="subtitle">
+      Renaming <strong>Trump Account</strong> &rarr; <strong>530A Account</strong> on every page.
+    </p>
+
+    <div class="swap-chip">
+      <span class="from">Trump Account</span>
+      <span class="arrow">&rarr;</span>
+      <span class="to" id="replacement-preview">530A Account</span>
+    </div>
+  </section>
+
+  <section class="card advanced">
+    <button class="advanced-toggle" id="advanced-toggle" aria-expanded="false">
+      <span>ADVANCED</span>
+      <span class="chevron" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="advanced-body hidden" id="advanced-body">
+      <label for="replacement">Replace &ldquo;Trump&rdquo; with</label>
+      <input type="text" id="replacement" placeholder="530A" autocomplete="off">
+      <p class="field-hint">&ldquo;Account&rdquo; stays, so plurals work automatically.</p>
+      <div class="button-row">
+        <button id="save-btn" class="primary">Save</button>
+        <button id="reset-btn" class="secondary">Reset to 530A</button>
+      </div>
+      <p id="status" class="status hidden">Saved! Reload the page to apply.</p>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span class="status-dot"></span>
+    <span id="footer-label">Active on every page</span>
+    <span class="version" id="version"></span>
+  </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
